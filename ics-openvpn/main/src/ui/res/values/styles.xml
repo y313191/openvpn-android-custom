@@ -123,15 +123,19 @@
         <item name="android:elevation">0dp</item>
     </style>
 
-    <style name="NeumoText.Strong">
+    <style name="NeumoText">
         <item name="android:textColor">@color/neumo_text_strong</item>
     </style>
 
-    <style name="NeumoText.Soft">
+    <style name="NeumoText.Strong" parent="NeumoText">
+        <item name="android:textColor">@color/neumo_text_strong</item>
+    </style>
+
+    <style name="NeumoText.Soft" parent="NeumoText">
         <item name="android:textColor">@color/neumo_text_soft</item>
     </style>
 
-    <style name="NeumoText.Muted">
+    <style name="NeumoText.Muted" parent="NeumoText">
         <item name="android:textColor">@color/neumo_text_muted</item>
     </style>
 
