@@ -38,6 +38,13 @@ android {
         //targetSdkPreview = "UpsideDownCake"
         versionCode = 225
         versionName = "0.7.69"
+        // CI 中可用 -PciAbi=arm64-v8a 只编译单个 ABI，加快构建
+        if (project.hasProperty("ciAbi")) {
+            ndk {
+                abiFilters += project.property("ciAbi").toString()
+                    .split(",").map { it.trim() }.filter { it.isNotEmpty() }
+            }
+        }
         externalNativeBuild {
             cmake {
                 //arguments+= "-DCMAKE_VERBOSE_MAKEFILE=1"

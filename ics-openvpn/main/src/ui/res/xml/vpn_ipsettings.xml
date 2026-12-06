@@ -13,7 +13,7 @@
             android:summaryOn="@string/pull_on_summary"
             android:title="@string/use_pull" />
 
-    <PreferenceCategory android:title="IP">
+    <PreferenceCategory android:title="@string/ip_category">
         <EditTextPreference
                 android:dependency="usePull"
                 android:dialogMessage="@string/ipv4_dialog_title"

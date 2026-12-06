@@ -6,6 +6,14 @@ on:
   pull_request:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      all_abis:
+        description: "构建全部 ABI（默认只构建 arm64-v8a）"
+        type: boolean
+        default: false
+
+env:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8"
 
 jobs:
   build:
@@ -83,7 +91,13 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew :main:assembleUiOvpn23Debug --stacktrace 2>&1 | tee /home/runner/build.log
+          if [ "${{ github.event.inputs.all_abis }}" = "true" ]; then
+            ABI_ARG=""
+          else
+            ABI_ARG="-PciAbi=arm64-v8a"
+          fi
+          echo "args: $ABI_ARG"
+          ./gradlew :main:assembleUiOvpn23Debug $ABI_ARG --stacktrace 2>&1 | tee /home/runner/build.log
 
       - name: Collect APK
         if: always()

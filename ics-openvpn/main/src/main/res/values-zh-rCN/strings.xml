@@ -534,4 +534,11 @@
     <string name="openvpn_version_label">OpenVPN 版本：%s</string>
     <string name="openvpn3_core_version_label">OpenVPN3 内核版本：%s</string>
     <string name="openssl_version_label">OpenSSL 版本：%s</string>
+    <string name="openvpn3_core_title">OpenVPN 3 内核</string>
+    <string name="use_internal_file_browser">使用内置文件浏览器</string>
+    <string name="use_internal_file_browser_summary">始终使用最简单的内置文件浏览器，而不用 Android 文件选择器。如果选择文件时遇到问题，可启用此选项。</string>
+    <string name="x509_username_field">X509 用户名字段</string>
+    <string name="ip_category">IP</string>
+    <string name="tunnel_mtu">隧道 MTU（tun-mtu）</string>
+    <string name="duplicate_vpn_menu">复制 VPN</string>
 </resources>

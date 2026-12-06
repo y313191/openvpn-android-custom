@@ -43,6 +43,43 @@
 - **解决**：`-Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m"`
 - **教训**：低内存环境要限制 Gradle 堆大小
 
+### 8. SHA-256 仓库导致 actions/checkout 失败
+- **现象**：job 第一步 Checkout 失败，耗时约 27 秒，报
+  `couldn't find remote ref <64位SHA>` / `git failed with exit code 128`
+- **原因**：本仓库是 SHA-256 对象格式（提交哈希 64 位），runner 上的 git 无法按该哈希拉取
+- **解决**：不用 `actions/checkout`，改为下载 tarball：
+  `curl -fsSL https://codeload.github.com/OWNER/REPO/tar.gz/<sha> | tar -xz`
+- **教训**：私有/公有还是 SHA 算法问题，先看失败的是不是 "Find the ref"
+
+### 9. android-actions/setup-android@v3 在 runner 上失败
+- **现象**：`Setup Android SDK` 步骤 failure，后续全跳过
+- **解决**：直接使用 runner 镜像预装的 SDK（`/usr/local/lib/android/sdk`），
+  自己把 `ANDROID_HOME`/`ANDROID_SDK_ROOT` 写进 `$GITHUB_ENV`，
+  从 `find $SDK -name sdkmanager` 找 sdkmanager 并加进 `$GITHUB_PATH`
+- **教训**：第三方 action 挂了不等于 SDK 不可用，先怀疑 action 兼容性（Node 24 强制升级）
+
+### 10. 改 strings.xml 时字符串写到了 </resources> 外面
+- **现象**：资源编译报 `junk after document element`
+- **解决**：追加字符串必须先定位 `s.rindex('</resources>')` 再插入
+- **教训**：改完立即用 `xml.etree.ElementTree.parse()` 校验
+
+### 11. 重复的 string name
+- **现象**：aapt2 报 duplicate resource
+- **原因**：`inline_file_data` 上游已存在，汉化脚本又追加了一次
+- **解决**：合并成一条，并写脚本检查 `[n for n in set(names) if names.count(n)>1]`
+
+### 12. GitHub Actions 日志接口拿不到
+- **现象**：`GET /actions/runs/<id>/logs` 返回 403 `Must have admin rights`
+- **解决**：在 workflow 里加 `Report failure` 步骤，把错误行用 `::error::` 打成 annotation，
+  再用公开的 `/check-runs/<id>/annotations` 接口读取
+
+## 汉化要点
+
+1. `main/src/main/res/values-zh-rCN/strings.xml` 是主汉化文件，需与 `values/strings.xml` 条目一一对应
+2. 布局里不要留 `android:text="英文"`，全部换成 `@string/xxx`
+3. 代码里 `setTitle("...")` / `Toast.makeText(..., "...")` 也要换资源，`setPositiveButton` 没有资源重载，用 `getString(R.string.x)`
+4. 校验脚本：条目数量一致、`%s` 占位符一致、无未转义单引号、无重复 name、XML 可解析
+
 ## 待验证的坑
 
 - [ ] GitHub Actions 能否正常拉取 submodule

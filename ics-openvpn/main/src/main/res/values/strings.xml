@@ -543,4 +543,11 @@
     <string name="openvpn_version_label">OpenVPN version: %s</string>
     <string name="openvpn3_core_version_label">OpenVPN3 core version: %s</string>
     <string name="openssl_version_label">OpenSSL version: %s</string>
+    <string name="openvpn3_core_title">OpenVPN 3 Core</string>
+    <string name="use_internal_file_browser">Use internal file browser</string>
+    <string name="use_internal_file_browser_summary">Always use the very basic file browser instead of the Android file browser. Use this option if you have problems selecting files.</string>
+    <string name="x509_username_field">X509 Username Field</string>
+    <string name="ip_category">IP</string>
+    <string name="tunnel_mtu">Tunnel MTU (tun-mtu)</string>
+    <string name="duplicate_vpn_menu">Duplicate VPN</string>
 </resources>

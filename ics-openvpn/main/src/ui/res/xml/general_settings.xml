@@ -22,7 +22,7 @@
                 android:singleLineTitle="false"
                 android:summaryOff="Use OpenVPN 2.x"
                 android:summaryOn="Use the C++ OpenVPN library (experimental)"
-                android:title="OpenVPN 3 Core" />
+                android:title="@string/openvpn3_core_title" />
 
 
         <de.blinkt.openvpn.views.DefaultVPNListPreference
@@ -106,8 +106,8 @@
         <CheckBoxPreference
                 android:defaultValue="false"
                 android:key="useInternalFileSelector"
-                android:summary="Always use the very basic file browser instead of the Android file browser. Use this option if you have problems selecting files."
-                android:title="Use internal file browser" />
+                android:summary="@string/use_internal_file_browser_summary"
+                android:title="@string/use_internal_file_browser" />
     </PreferenceCategory>
 
 </PreferenceScreen>
