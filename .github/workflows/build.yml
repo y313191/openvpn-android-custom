@@ -7,23 +7,35 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+env:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false"
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ics-openvpn
+    timeout-minutes: 120
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      # 本仓库使用 SHA-256 对象格式，actions/checkout 在 runner 上会报
+      # "couldn't find remote ref <sha>"，因此改为下载 tarball 解压。
+      - name: Fetch source
+        run: |
+          set -euo pipefail
+          REF="${{ github.event.pull_request.head.sha || github.sha }}"
+          echo "ref=$REF"
+          mkdir -p src
+          curl -fsSL --retry 3 -o src.tar.gz \
+            "https://codeload.github.com/${{ github.repository }}/tar.gz/${REF}"
+          tar -xzf src.tar.gz -C src --strip-components=1
+          rm -f src.tar.gz
+          du -sh src
+          test -f src/ics-openvpn/gradlew
+          ls src/ics-openvpn
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Android SDK
@@ -31,23 +43,50 @@ jobs:
 
       - name: Install SDK components
         run: |
-          sdkmanager "platforms;android-37.0" \
-                     "build-tools;36.0.0" \
-                     "ndk;30.0.14904198" \
-                     "cmake;3.22.1"
+          set -uo pipefail
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" > /dev/null || true
+          # NDK / CMake 版本必须与 main/build.gradle.kts 中的 ndkVersion 一致
+          sdkmanager "ndk;30.0.14904198" "cmake;3.22.1" || echo "::warning::sdkmanager install failed, AGP may auto-download"
+          sdkmanager --list_installed || true
 
-      - name: Install SWIG
-        run: sudo apt-get update && sudo apt-get install -y swig
-
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Install build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swig build-essential
 
       - name: Build Debug APK
-        run: ./gradlew :main:assembleUiOvpn23Debug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+        working-directory: src/ics-openvpn
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :main:assembleUiOvpn23Debug --stacktrace --warning-mode summary 2>&1 | tee /home/runner/build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: /home/runner/build.log
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: openvpn-debug-apk
-          path: ics-openvpn/main/build/outputs/apk/ui/ovpn23/debug/*.apk
+          path: src/ics-openvpn/main/build/outputs/apk/ui/ovpn23/debug/*.apk
           retention-days: 30
+          if-no-files-found: error
+
+      # 日志接口需要管理员权限，为便于排查，把关键错误以 annotation 形式公开
+      - name: Report failure
+        if: failure()
+        run: |
+          LOG=/home/runner/build.log
+          if [ ! -f "$LOG" ]; then echo "::error::no build log produced"; exit 0; fi
+          grep -E "FAILURE:|What went wrong|Execution failed|error:|AAPT|Caused by|> Task .* FAILED|Could not (resolve|find|download)|Unsupported|incompatible|requires" \
+            "$LOG" | tail -45 > /tmp/err.txt || true
+          if [ ! -s /tmp/err.txt ]; then tail -45 "$LOG" > /tmp/err.txt; fi
+          tr '\n' ' ' < /tmp/err.txt | fold -w 900 | head -8 | sed 's/^/::error::/' || true

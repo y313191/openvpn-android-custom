@@ -499,7 +499,7 @@
     <string name="local_network_permission_summary">允许连接到本地网络上的 VPN 服务器。</string>
     <string name="openvpn3_different_proxy">OpenVPN 3 C++ 实现不支持每个远程的不同代理设置</string>
     <string name="auth_retry_interact_not_supported">配置使用 auth-retry interact 不受支持。</string>
-</resources>    <!-- 布局文件中的硬编码文本 -->
+    <!-- 布局文件中的硬编码文本 -->
     <string name="make_new_profile_default">使新配置文件成为用于快速连接和 VPN 配置文件的默认配置文件</string>
     <string name="inline_file_data">内联文件数据</string>
     <string name="connect_disconnect_default_vpn">连接/断开默认 VPN</string>
@@ -509,3 +509,4 @@
     <string name="http">HTTP</string>
     <string name="socksv5">Socksv5</string>
     <string name="default_http_port">8080</string>
+</resources>
