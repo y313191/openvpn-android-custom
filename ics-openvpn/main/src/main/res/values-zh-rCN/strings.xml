@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 基础应用 -->
-    <string name="app">OpenVPN 安卓版</string>
+    <string name="app">Opentoto</string>
     <string name="address">服务器地址：</string>
     <string name="port">服务器端口：</string>
     <string name="location">位置</string>
@@ -47,7 +47,7 @@
     <string name="ipv4_format_error">解析 IPv4 地址时出错</string>
     <string name="custom_route_format_error">解析自定义路由时出错</string>
     <string name="pw_query_hint">（留空则按需查询）</string>
-    <string name="vpn_shortcut">OpenVPN 快捷方式</string>
+    <string name="vpn_shortcut">Opentoto 快捷方式</string>
     <string name="vpn_launch_title">正在连接 VPN…</string>
     <string name="shortcut_profile_notfound">快捷方式中指定的配置文件未找到</string>
     <string name="random_host_prefix">随机主机前缀</string>
@@ -265,7 +265,7 @@
     <string name="tls_remote_deprecated">tls-remote（已弃用）</string>
     <string name="help_translate">您可以通过访问 https://crowdin.net/project/ics-openvpn/ 来帮助翻译</string>
     <string name="prompt">%1$s 试图控制 %2$s</string>
-    <string name="remote_warning">通过继续，您正在授予应用程序完全控制 OpenVPN for Android 并拦截所有网络流量的权限。<b>除非您信任该应用程序，否则不要接受。</b>否则，您将面临数据被恶意软件泄露的风险。"</string>
+    <string name="remote_warning">通过继续，您正在授予应用程序完全控制 Opentoto 并拦截所有网络流量的权限。<b>除非您信任该应用程序，否则不要接受。</b>否则，您将面临数据被恶意软件泄露的风险。"</string>
     <string name="remote_trust">我信任此应用程序。</string>
     <string name="no_external_app_allowed">没有允许使用外部 API 的应用</string>
     <string name="allowed_apps">允许的应用：%s</string>
@@ -285,7 +285,7 @@
     <string name="vpnbehaviour">VPN 行为</string>
     <string name="allow_vpn_changes">允许更改 VPN 配置文件</string>
     <string name="hwkeychain">硬件密钥库：</string>
-    <string name="permission_icon_app">尝试使用 OpenVPN for Android 的应用图标</string>
+    <string name="permission_icon_app">尝试使用 Opentoto 的应用图标</string>
     <string name="donatePlayStore">或者，您可以通过 Play Store 给我捐款：</string>
     <string name="thanks_for_donation">感谢您捐赠 %s！</string>
     <string name="logCleared">日志已清除。</string>
@@ -365,7 +365,7 @@
     <string name="clear_log_on_connect">新连接时清除日志</string>
     <string name="connect_timeout">连接超时</string>
     <string name="no_allowed_app">未添加允许的应用。将我们自己 (%s) 添加到允许的应用列表中，以至少有一个应用在允许的应用列表中，而不是允许所有应用</string>
-    <string name="query_permissions_sdcard">OpenVPN for Android 可以尝试自动发现 sdcard 上缺少的文件。点击此消息开始权限请求。</string>
+    <string name="query_permissions_sdcard">Opentoto 可以尝试自动发现 sdcard 上缺少的文件。点击此消息开始权限请求。</string>
     <string name="protocol">协议</string>
     <string name="enabled_connection_entry">已启用</string>
     <string name="permission_revoked">VPN 权限被操作系统撤销（例如，其他 VPN 程序启动），正在停止 VPN</string>
@@ -541,4 +541,6 @@
     <string name="ip_category">IP</string>
     <string name="tunnel_mtu">隧道 MTU（tun-mtu）</string>
     <string name="duplicate_vpn_menu">复制 VPN</string>
+    <string name="about_intro">一款面向 Android 的现代 OpenVPN 客户端。</string>
+    <string name="project_url">项目：https://github.com/y313191/openvpn-android-custom</string>
 </resources>

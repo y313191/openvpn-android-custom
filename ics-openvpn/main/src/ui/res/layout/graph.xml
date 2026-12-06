@@ -8,26 +8,40 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-
+    <!-- Header title -->
     <TextView
-        android:id="@+id/speedStatus"
+        android:id="@+id/graph_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        tools:text="some speed status" />
+        android:layout_margin="20dp"
+        android:text="@string/graph"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textColor="@color/neumo_text_strong"
+        android:textStyle="bold"
+        tools:text="图表" />
 
     <CheckBox
         android:id="@+id/useLogScale"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_above="@id/speedStatus"
-        android:text="@string/use_logarithmic_scale" />
+        android:layout_below="@id/graph_title"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/use_logarithmic_scale"
+        android:textColor="@color/neumo_text_soft" />
 
     <ListView
         android:id="@+id/graph_listview"
-        android:layout_above="@id/useLogScale"
+        android:layout_below="@id/useLogScale"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="14dp"
+        android:clipToPadding="false"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="20dp" />
 
 
 </RelativeLayout>

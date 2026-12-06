@@ -94,10 +94,10 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
         int currentNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         switch (currentNightMode) {
             case Configuration.UI_MODE_NIGHT_NO:
-                mTextColour = getActivity().getResources().getColor(android.R.color.primary_text_light);
+                mTextColour = getActivity().getResources().getColor(R.color.neumo_text_strong);
                 break;
             case Configuration.UI_MODE_NIGHT_YES:
-                mTextColour = getActivity().getResources().getColor(android.R.color.primary_text_dark);
+                mTextColour = getActivity().getResources().getColor(R.color.neumo_text_strong);
                 break;
         }
 

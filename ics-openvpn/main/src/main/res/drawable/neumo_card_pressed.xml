@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Neumorphism card pressed state: shadows flip, surface sinks in. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Light shadow, offset down-right -->
+    <item android:left="2dp" android:top="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp"/>
+            <solid android:color="@color/neumo_shadow_light"/>
+        </shape>
+    </item>
+    <!-- Dark shadow, offset up-left -->
+    <item android:right="2dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp"/>
+            <solid android:color="@color/neumo_shadow_dark"/>
+        </shape>
+    </item>
+    <!-- Pressed (deeper) surface -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="@color/neumo_surface_pressed"/>
+        </shape>
+    </item>
+</layer-list>

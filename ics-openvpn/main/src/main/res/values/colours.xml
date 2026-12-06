@@ -7,19 +7,33 @@
 <resources>
     <!-- Indigo -->
     <!-- OpenVPN colours #203155, #C66D0D -->
-    <color name="primary">#3F51B5</color>      <!--500-->
-    <color name="primary_dark">#303F9F</color> <!--700-->
-    <color name="accent">#FFA726</color>       <!-- Orange 400 -->
+    <color name="primary">#6C5CE7</color>      <!-- soft indigo -->
+    <color name="primary_dark">#5649C6</color>
+    <color name="accent">#00CEC9</color>      <!-- teal accent -->
     <color name="gelb">#ffff00</color>
     <color name="rot">#ff0000</color>
 
     <color name="switchbar">@android:color/darker_gray</color>
 
-
     <color name="background_tab_pressed">#1AFFFFFF</color>
 
-
-    <color name="dataIn">#ff0000</color>
-    <color name="dataOut">#0000ff</color>
+    <color name="dataIn">#6C5CE7</color>
+    <color name="dataOut">#00CEC9</color>
     <color name="logobackground">#F2F2F2</color>
+
+    <!-- ===== Neumorphism design system ===== -->
+    <!-- Base surface (the "light" that casts soft shadows) -->
+    <color name="neumo_surface">#E1E5EA</color>
+    <color name="neumo_surface_pressed">#D6DEE8</color>
+    <!-- Soft two-tone shadows -->
+    <color name="neumo_shadow_light">#FFFFFF</color>
+    <color name="neumo_shadow_dark">#A9B1C0</color>
+    <!-- Text colors -->
+    <color name="neumo_text_strong">#2D3436</color>
+    <color name="neumo_text_soft">#636E72</color>
+    <color name="neumo_text_muted">#B2BCC6</color>
+    <!-- Surface variants for elevation hints -->
+    <color name="neumo_surface_light">#EBF0F4</color>
+    <color name="neumo_surface_dark">#CAD3DE</color>
+
 </resources>

@@ -12,41 +12,91 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
+    <!-- Upload card -->
+    <FrameLayout
+            style="@style/NeumoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:padding="16dp">
 
-    <TextView
-            android:text="@string/uploaded_data"
-            style="@style/logWindowStatusTitle"/>
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-    <TextView
-            style="@style/logWindowStatusText"
-            android:id="@+id/speedUp"
-            tools:text="4 Mbit/s 6.7 GB"/>
+            <TextView
+                    android:text="@string/uploaded_data"
+                    style="@style/logWindowStatusTitle"
+                    android:textColor="@color/neumo_text_muted"/>
 
-    <TextView
-            android:text="@string/downloaded_data"
-            style="@style/logWindowStatusTitle"/>
-
-    <TextView
-            style="@style/logWindowStatusText"
-            android:id="@+id/speedDown"
-            tools:text="2 Mbit/s 4.7 GB"/>
-
+            <TextView
+                    style="@style/logWindowStatusText"
+                    android:id="@+id/speedUp"
+                    android:textColor="@color/neumo_text_strong"
+                    tools:text="4 Mbit/s 6.7 GB"/>
+        </LinearLayout>
+    </FrameLayout>
 
     <Space
-            android:layout_weight="1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="12dp"
+            android:layout_width="match_parent"/>
 
+    <!-- Download card -->
+    <FrameLayout
+            style="@style/NeumoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:padding="16dp">
 
-    <TextView
-            android:text="@string/vpn_status"
-            style="@style/logWindowStatusTitle"/>
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-    <TextView
+            <TextView
+                    android:text="@string/downloaded_data"
+                    style="@style/logWindowStatusTitle"
+                    android:textColor="@color/neumo_text_muted"/>
 
-            android:id="@+id/speedStatus"
-            tools:text="Connected to a very long ipv4 and 3483489348238824829482384928"
-            style="@style/logWindowStatusText"/>
+            <TextView
+                    style="@style/logWindowStatusText"
+                    android:id="@+id/speedDown"
+                    android:textColor="@color/neumo_text_strong"
+                    tools:text="2 Mbit/s 4.7 GB"/>
+        </LinearLayout>
+    </FrameLayout>
+
+    <Space
+            android:layout_height="12dp"
+            android:layout_width="match_parent"/>
+
+    <!-- VPN status card -->
+    <FrameLayout
+            style="@style/NeumoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:padding="16dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+            <TextView
+                    android:text="@string/vpn_status"
+                    style="@style/logWindowStatusTitle"
+                    android:textColor="@color/neumo_text_muted"/>
+
+            <TextView
+                    android:id="@+id/speedStatus"
+                    tools:text="Connected to a very long ipv4 and 3483489348238824829482384928"
+                    style="@style/logWindowStatusText"
+                    android:textColor="@color/neumo_text_strong"/>
+        </LinearLayout>
+    </FrameLayout>
 
     <TextView
         android:id="@+id/trigger_pending_action"
@@ -54,6 +104,12 @@
         android:layout_width="match_parent"
         android:textAppearance="@android:style/TextAppearance.Large"
         android:visibility="gone"
-        android:text="@string/trigger_pending_auth_dialog"/>
+        android:text="@string/trigger_pending_auth_dialog"
+        android:textColor="@color/neumo_text_soft"/>
+
+    <Space
+            android:layout_weight="1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
 </merge>
