@@ -13,11 +13,13 @@
 - [x] GitHub SSH 连接测试通过
 - [x] 项目目录结构创建
 - [x] 约束文档、交接文档、避坑文档创建
+- [x] 克隆 ics-openvpn 源码（含全部子模块）
+- [x] 配置 GitHub Actions workflow
+- [x] 推送到远程仓库 `y313191/openvpn-android-custom`
 
 ### 进行中
-- [ ] 克隆 ics-openvpn 源码到 `ics-openvpn/`
-- [ ] 配置 GitHub Actions workflow
-- [ ] 推送到远程仓库
+- [ ] 等待 GitHub Actions 首次构建结果
+- [ ] 根据构建日志修复问题
 
 ### 待办
 - [ ] 自定义界面（布局文件在 `main/src/ui/res/layout/`）
