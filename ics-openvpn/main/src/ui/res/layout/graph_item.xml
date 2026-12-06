@@ -7,9 +7,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    style="@style/NeumoCard"
+    style="@style/Card.Surface"
     android:layout_marginHorizontal="4dp"
-    android:padding="16dp">
+    android:padding="18dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,11 +20,11 @@
             android:id="@+id/tvName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="12dp"
             android:textSize="15sp"
-            android:textColor="@color/neumo_text_strong"
+            android:textColor="@color/token_ink"
             android:textStyle="bold"
-            tools:text="Recent traffic" />
+            tools:text="流量统计" />
 
         <com.github.mikephil.charting.charts.LineChart
             android:id="@+id/chart"

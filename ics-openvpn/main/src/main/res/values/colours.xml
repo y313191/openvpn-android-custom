@@ -5,35 +5,41 @@
   -->
 
 <resources>
-    <!-- Indigo -->
-    <!-- OpenVPN colours #203155, #C66D0D -->
-    <color name="primary">#6C5CE7</color>      <!-- soft indigo -->
-    <color name="primary_dark">#5649C6</color>
-    <color name="accent">#00CEC9</color>      <!-- teal accent -->
-    <color name="gelb">#ffff00</color>
-    <color name="rot">#ff0000</color>
+    <!-- ===== 黑白灰极简轻拟物 设计令牌 (Design Tokens) ===== -->
+    <!-- 页面底色 -->
+    <color name="token_bg">#F5F5F5</color>
+    <!-- 卡片 / 面板 -->
+    <color name="token_surface">#FFFFFF</color>
+    <!-- 次级块 / 骨架 -->
+    <color name="token_surface_2">#EEEEEE</color>
+    <!-- 描边 / 分隔线 -->
+    <color name="token_border">#E4E4E7</color>
+    <!-- 主文字 / 黑块 -->
+    <color name="token_ink">#0A0A0A</color>
+    <!-- 次级深块 -->
+    <color name="token_ink_2">#1A1A1A</color>
+    <!-- 次要文字 / 坐标轴 -->
+    <color name="token_muted">#8A8A8A</color>
+    <!-- 仅用于运行中、未保存、通知红点、错误等状态点，全屏面积 <1% -->
+    <color name="token_accent">#FF6B35</color>
 
-    <color name="switchbar">@android:color/darker_gray</color>
+    <!-- 兼容历史引用，全部指向中性灰阶，避免旧资源名缺失 -->
+    <color name="primary">#0A0A0A</color>
+    <color name="primary_dark">#0A0A0A</color>
+    <color name="accent">#FF6B35</color>
+    <color name="gelb">#F5F5F5</color>
+    <color name="rot">#0A0A0A</color>
 
-    <color name="background_tab_pressed">#1AFFFFFF</color>
+    <color name="switchbar">#E4E4E7</color>
 
-    <color name="dataIn">#6C5CE7</color>
-    <color name="dataOut">#00CEC9</color>
-    <color name="logobackground">#F2F2F2</color>
+    <color name="background_tab_pressed">#EEEEEE</color>
 
-    <!-- ===== Neumorphism design system ===== -->
-    <!-- Base surface (the "light" that casts soft shadows) -->
-    <color name="neumo_surface">#E1E5EA</color>
-    <color name="neumo_surface_pressed">#D6DEE8</color>
-    <!-- Soft two-tone shadows -->
-    <color name="neumo_shadow_light">#FFFFFF</color>
-    <color name="neumo_shadow_dark">#A9B1C0</color>
-    <!-- Text colors -->
-    <color name="neumo_text_strong">#2D3436</color>
-    <color name="neumo_text_soft">#636E72</color>
-    <color name="neumo_text_muted">#B2BCC6</color>
-    <!-- Surface variants for elevation hints -->
-    <color name="neumo_surface_light">#EBF0F4</color>
-    <color name="neumo_surface_dark">#CAD3DE</color>
+    <color name="dataIn">#0A0A0A</color>
+    <color name="dataOut">#0A0A0A</color>
+    <color name="logobackground">#FFFFFF</color>
+
+    <!-- 轻拟物阴影色（用于 layer-list 阴影层） -->
+    <color name="shadow_light">#FFFFFF</color>
+    <color name="shadow_dark">#B9BCC0</color>
 
 </resources>

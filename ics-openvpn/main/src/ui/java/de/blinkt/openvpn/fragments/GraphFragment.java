@@ -8,6 +8,7 @@ package de.blinkt.openvpn.fragments;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.LayoutInflater;
@@ -87,19 +88,12 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
         mChartAdapter = new ChartDataAdapter(getActivity(), charts);
         mListView.setAdapter(mChartAdapter);
 
-        mColourIn = getActivity().getResources().getColor(R.color.dataIn);
-        mColourOut = getActivity().getResources().getColor(R.color.dataOut);
-        mColourPoint = getActivity().getResources().getColor(android.R.color.black);
+        mColourIn = getActivity().getResources().getColor(R.color.token_ink);
+        mColourOut = getActivity().getResources().getColor(R.color.token_accent);
+        mColourPoint = getActivity().getResources().getColor(R.color.token_ink);
 
         int currentNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        switch (currentNightMode) {
-            case Configuration.UI_MODE_NIGHT_NO:
-                mTextColour = getActivity().getResources().getColor(R.color.neumo_text_strong);
-                break;
-            case Configuration.UI_MODE_NIGHT_YES:
-                mTextColour = getActivity().getResources().getColor(R.color.neumo_text_strong);
-                break;
-        }
+        mTextColour = getActivity().getResources().getColor(R.color.token_muted);
 
         logScaleView.setOnCheckedChangeListener((buttonView, isChecked) -> {
             mLogScale = isChecked;
@@ -197,11 +191,13 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
             // holder.chart.setValueTypeface(mTf);
             holder.chart.getDescription().setEnabled(false);
             holder.chart.setDrawGridBackground(false);
+            holder.chart.setBackgroundColor(Color.parseColor("#FFFFFF"));
             holder.chart.getLegend().setTextColor(mTextColour);
 
             XAxis xAxis = holder.chart.getXAxis();
             xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
-            xAxis.setDrawGridLines(false);
+            xAxis.setDrawGridLines(true);
+            xAxis.setGridColor(Color.parseColor("#EEEEEE"));
             xAxis.setDrawAxisLine(true);
             xAxis.setTextColor(mTextColour);
 
@@ -237,6 +233,8 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
 
             YAxis yAxis = holder.chart.getAxisLeft();
             yAxis.setLabelCount(5, false);
+            yAxis.setDrawGridLines(true);
+            yAxis.setGridColor(Color.parseColor("#EEEEEE"));
 
             final Resources res = getActivity().getResources();
             yAxis.setValueFormatter(new ValueFormatter() {
@@ -379,8 +377,10 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
             LineDataSet indata = new LineDataSet(dataIn, getString(R.string.data_in));
             LineDataSet outdata = new LineDataSet(dataOut, getString(R.string.data_out));
 
-            setLineDataAttributes(indata, mColourIn);
-            setLineDataAttributes(outdata, mColourOut);
+            // 主线：深黑单线 + 浅灰面积填充
+            setLineDataAttributes(indata, mColourIn, true);
+            // 强调线：暖橙细线，不填充，面积 <1%
+            setLineDataAttributes(outdata, mColourOut, false);
 
             dataSets.add(indata);
             dataSets.add(outdata);
@@ -388,14 +388,13 @@ public class GraphFragment extends Fragment implements VpnStatus.ByteCountListen
             return new LineData(dataSets);
         }
 
-        private void setLineDataAttributes(LineDataSet dataSet, int colour) {
-            dataSet.setLineWidth(2);
-            dataSet.setCircleRadius(1);
-            dataSet.setDrawCircles(true);
-            dataSet.setCircleColor(mColourPoint);
-            dataSet.setDrawFilled(true);
-            dataSet.setFillAlpha(42);
-            dataSet.setFillColor(colour);
+        private void setLineDataAttributes(LineDataSet dataSet, int colour, boolean filled) {
+            dataSet.setLineWidth(filled ? 1.5f : 1f);
+            dataSet.setCircleRadius(0f);
+            dataSet.setDrawCircles(false);
+            dataSet.setDrawFilled(filled);
+            dataSet.setFillAlpha(filled ? 100 : 0);
+            dataSet.setFillColor(filled ? Color.parseColor("#EEEEEE") : colour);
             dataSet.setColor(colour);
             dataSet.setMode(LineDataSet.Mode.LINEAR);
 

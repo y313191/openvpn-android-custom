@@ -7,7 +7,8 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="@dimen/stdpadding"
+        android:background="#F5F5F5"
+        android:padding="24dp"
         android:clipToPadding="false">
 
     <LinearLayout
@@ -16,9 +17,9 @@
             android:orientation="vertical"
             android:gravity="center_horizontal">
 
-        <!-- App card -->
+        <!-- 应用卡片 -->
         <FrameLayout
-                style="@style/NeumoCard"
+                style="@style/Card.Surface"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="24dp">
@@ -35,26 +36,28 @@
                         android:layout_height="wrap_content"
                         android:textAppearance="?android:attr/textAppearanceLarge"
                         android:textStyle="bold"
-                        android:textColor="@color/neumo_text_strong"
+                        android:textColor="@color/token_ink"
+                        android:textSize="28sp"
                         tools:text="Opentoto" />
 
                 <TextView
                         android:id="@+id/version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="@color/neumo_text_soft"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/token_muted"
+                        android:textSize="14sp"
                         tools:text="Version 1.0.0" />
             </LinearLayout>
         </FrameLayout>
 
         <Space
                 android:layout_width="match_parent"
-                android:layout_height="16dp" />
+                android:layout_height="24dp" />
 
-        <!-- Intro card -->
+        <!-- 简介卡片 -->
         <FrameLayout
-                style="@style/NeumoCard"
+                style="@style/Card.Surface"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="8dp"
@@ -65,24 +68,24 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/about_intro"
-                    android:textColor="@color/neumo_text_strong"
+                    android:textColor="@color/token_ink"
                     android:textSize="16sp" />
 
             <TextView
                     android:id="@+id/project_url"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:autoLink="web"
                     android:linksClickable="true"
                     android:text="@string/project_url"
-                    android:textColor="@color/primary"
-                    android:textSize="15sp" />
+                    android:textColor="@color/token_ink"
+                    android:textSize="14sp" />
         </FrameLayout>
 
         <Space
                 android:layout_width="match_parent"
-                android:layout_height="60dp" />
+                android:layout_height="80dp" />
     </LinearLayout>
 
 </ScrollView>

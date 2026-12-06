@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 轻拟物白卡：白底 + 1px 浅灰边框 + 极淡双层阴影（左上白高光、右下浅灰）+ 微弱内高光 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 右下浅灰阴影 -->
+    <item android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#B9BCC0"/>
+        </shape>
+    </item>
+    <!-- 左上白色高光 -->
+    <item android:left="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#FFFFFF"/>
+        </shape>
+    </item>
+    <!-- 底卡：白色 + 1px 浅灰描边 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#FFFFFF"/>
+            <stroke android:width="1px" android:color="#E4E4E7"/>
+        </shape>
+    </item>
+    <!-- 微弱内高光 -->
+    <item android:inset="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="15dp"/>
+            <solid android:color="#FFFFFF"/>
+        </shape>
+    </item>
+</layer-list>

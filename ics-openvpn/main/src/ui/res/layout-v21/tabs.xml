@@ -10,7 +10,7 @@
         android:layout_height="?android:attr/actionBarSize"
         android:background="@drawable/bg_tabs"
         android:layout_gravity="top"
-        blinkt:pstsIndicatorColor="@color/accent"
+        blinkt:pstsIndicatorColor="@color/token_ink"
         blinkt:pstsIndicatorHeight="3dp"
         android:elevation="8dp" />
 </merge>
