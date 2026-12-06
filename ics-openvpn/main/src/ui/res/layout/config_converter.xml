@@ -81,7 +81,7 @@
                         android:layout_height="wrap_content"
                         android:visibility="gone"
                         tools:visibility="visible"
-                        android:text="Make new profile default profile used in Quick Connect and VPN profile"/>
+                        android:text="@string/make_new_profile_default"/>
 
                 <TextView
                         android:id="@+id/files_missing_hint"

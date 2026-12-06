@@ -18,7 +18,7 @@
 
             android:drawablePadding="@dimen/stdpadding"
             android:textIsSelectable="true"
-            android:text="Connect/Disconnect the default VPN"
+            android:text="@string/connect_disconnect_default_vpn"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

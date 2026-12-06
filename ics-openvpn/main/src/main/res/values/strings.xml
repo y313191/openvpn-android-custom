@@ -510,3 +510,13 @@
     <string name="auth_retry_interact_not_supported">The configuration uses auth-retry interact is not supported.</string>
 
 </resources>
+    <!-- 布局文件中的硬编码文本 -->
+    <string name="make_new_profile_default">Make new profile default profile used in Quick Connect and VPN profile</string>
+    <string name="inline_file_data">Inline File Data</string>
+    <string name="connect_disconnect_default_vpn">Connect/Disconnect the default VPN</string>
+    <string name="default_port">1194</string>
+    <string name="udp">UDP</string>
+    <string name="tcp">TCP</string>
+    <string name="http">HTTP</string>
+    <string name="socksv5">Socksv5</string>
+    <string name="default_http_port">8080</string>
