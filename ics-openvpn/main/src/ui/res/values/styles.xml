@@ -114,41 +114,51 @@
 
     <!-- ===== 轻拟物组件 ===== -->
 
-    <!-- 纯黑视觉锚点：主按钮 / 胶囊，全站统一，黑底白字 -->
-    <style name="AnchorPill">
-        <item name="android:background">@drawable/anchor_pill</item>
+    <!-- 顶级父样式（AAPT2 解析 @style/X.Y 时会回退查找 X） -->
+    <style name="Text">
+        <item name="android:textColor">@color/token_ink</item>
+    </style>
+
+    <style name="Card">
         <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="Button">
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- 纯黑视觉锚点：主按钮 / 胶囊，全站统一，黑底白字 -->
+    <style name="AnchorPill" parent="Button">
+        <item name="android:background">@drawable/anchor_pill</item>
         <item name="android:textColor">@android:color/white</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <!-- 次按钮：白底 + 细边框 + 轻凸起 -->
-    <style name="Button.Secondary">
+    <style name="Button.Secondary" parent="Button">
         <item name="android:background">@drawable/button_secondary</item>
-        <item name="android:elevation">0dp</item>
         <item name="android:textColor">@color/token_ink</item>
     </style>
 
     <!-- 轻拟物白卡：白底 + 1px 浅灰边框 + 极淡双层阴影 + 微弱内高光 -->
-    <style name="Card.Surface">
+    <style name="Card.Surface" parent="Card">
         <item name="android:background">@drawable/card_surface</item>
-        <item name="android:elevation">0dp</item>
     </style>
 
-    <style name="Text.Strong">
+    <style name="Text.Strong" parent="Text">
         <item name="android:textColor">@color/token_ink</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="Text.Regular">
+    <style name="Text.Regular" parent="Text">
         <item name="android:textColor">@color/token_ink</item>
     </style>
 
-    <style name="Text.Muted">
+    <style name="Text.Muted" parent="Text">
         <item name="android:textColor">@color/token_muted</item>
     </style>
 
-    <style name="Text.Value">
+    <style name="Text.Value" parent="Text">
         <item name="android:textColor">@color/token_ink</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">36sp</item>
