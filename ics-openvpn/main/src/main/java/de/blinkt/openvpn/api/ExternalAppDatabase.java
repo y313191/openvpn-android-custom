@@ -18,6 +18,7 @@ import android.widget.Toast;
 import java.util.HashSet;
 import java.util.Set;
 
+import de.blinkt.openvpn.R;
 import de.blinkt.openvpn.core.Preferences;
 import de.blinkt.openvpn.core.VpnStatus;
 
@@ -78,7 +79,7 @@ public class ExternalAppDatabase {
 
 	public boolean checkAllowingModifyingRemoteControl(Context c) {
 		if (isManagedConfiguration()) {
-			Toast.makeText(c, "Remote control apps are managed by managed configuration, cannot change", Toast.LENGTH_LONG).show();
+			Toast.makeText(c, R.string.remote_control_apps_managed, Toast.LENGTH_LONG).show();
 			VpnStatus.logError("Remote control apps are managed by managed configuration, cannot change");
 			return false;
 		}

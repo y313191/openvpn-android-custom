@@ -134,7 +134,6 @@
     <string name="inline_file_tab">Inline File</string>
     <string name="error_importing_file">Error importing File</string>
     <string name="import_error_message">Could not import File from filesystem</string>
-    <string name="inline_file_data">[[Inline file data]]</string>
     <string name="opentun_no_ipaddr">Refusing to open tun device without IP information</string>
     <string name="menu_import">Import Profile from ovpn file</string>
     <string name="menu_import_short">Import</string>
@@ -518,4 +517,30 @@
     <string name="http">HTTP</string>
     <string name="socksv5">Socksv5</string>
     <string name="default_http_port">8080</string>
+    <!-- 代码中的硬编码文本 -->
+    <string name="downloading_profile">Downloading profile</string>
+    <string name="please_wait">Please wait</string>
+    <string name="untrusted_cert_found">Untrusted certificate found</string>
+    <string name="trust">Trust</string>
+    <string name="do_not_trust">Do not trust</string>
+    <string name="different_cert_than_trusted">Different certificate than trusted certificate from server</string>
+    <string name="forget_pinned_cert">Forget pinned certificate</string>
+    <string name="import_failed">Import failed</string>
+    <string name="error_prefix">Error: </string>
+    <string name="server_request_cr_auth">Server request challenge/response authentication</string>
+    <string name="challenge_with_message">Challenge: %1$s</string>
+    <string name="challenge_response_auth">Challenge/Response Authentication</string>
+    <string name="no_response_from_server">No Response from Server</string>
+    <string name="disconnecting_vpn">Disconnecting VPN</string>
+    <string name="temporary_profiles_cannot_be_edited">Temporary profiles cannot be edited</string>
+    <string name="profile_to_edit_not_found">Profile to edit cannot be found.</string>
+    <string name="url_invalid">URL is invalid: %1$s</string>
+    <string name="generating_config">Generating config...</string>
+    <string name="confirm_deletion">Confirm deletion</string>
+    <string name="remote_control_apps_managed">Remote control apps are managed by managed configuration, cannot change</string>
+    <string name="openvpn2x_only_build">(OpenVPN 2.x only build. No OpenVPN 3.x core in this app)</string>
+    <string name="starting_package">Starting package: %1$s</string>
+    <string name="openvpn_version_label">OpenVPN version: %s</string>
+    <string name="openvpn3_core_version_label">OpenVPN3 core version: %s</string>
+    <string name="openssl_version_label">OpenSSL version: %s</string>
 </resources>

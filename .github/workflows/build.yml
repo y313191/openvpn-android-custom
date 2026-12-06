@@ -7,9 +7,6 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
-env:
-  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false"
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,17 +35,43 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # 不使用 android-actions/setup-android（v3 在本 runner 上失败），
+      # 直接使用 runner 镜像预装的 SDK，并把路径写进环境变量。
+      - name: Setup Android SDK env
+        run: |
+          set -u
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          [ -d "$SDK" ] || SDK=/usr/local/lib/android/sdk
+          if [ ! -d "$SDK" ]; then
+            echo "::error::Android SDK dir not found: $SDK"
+            ls -d /usr/local/lib/android* /opt/android* 2>/dev/null || true
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SM="$(command -v sdkmanager || true)"
+          if [ -z "$SM" ]; then
+            SM="$(find "$SDK" -name sdkmanager -type f 2>/dev/null | head -1)"
+          fi
+          if [ -z "$SM" ]; then
+            echo "::error::sdkmanager not found under $SDK"
+            find "$SDK" -maxdepth 3 -type d 2>/dev/null | head -30
+            exit 1
+          fi
+          echo "using sdkmanager: $SM"
+          echo "$(dirname "$SM")" >> "$GITHUB_PATH"
+          echo "sdk.dir=$SDK" > src/ics-openvpn/local.properties
+          echo "=== installed packages ==="
+          "$SM" --sdk_root="$SDK" --list_installed 2>/dev/null | head -40 || true
 
       - name: Install SDK components
         run: |
-          set -uo pipefail
+          set -u
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platform-tools" > /dev/null || true
-          # NDK / CMake 版本必须与 main/build.gradle.kts 中的 ndkVersion 一致
-          sdkmanager "ndk;30.0.14904198" "cmake;3.22.1" || echo "::warning::sdkmanager install failed, AGP may auto-download"
-          sdkmanager --list_installed || true
+          # NDK 版本必须与 main/build.gradle.kts 的 ndkVersion 一致
+          sdkmanager "ndk;30.0.14904198" "cmake;3.22.1" || \
+            echo "::warning::sdkmanager install failed (AGP may auto-download)"
+          sdkmanager --list_installed 2>/dev/null | head -40 || true
 
       - name: Install build deps
         run: |
@@ -60,7 +83,14 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew :main:assembleUiOvpn23Debug --stacktrace --warning-mode summary 2>&1 | tee /home/runner/build.log
+          ./gradlew :main:assembleUiOvpn23Debug --stacktrace 2>&1 | tee /home/runner/build.log
+
+      - name: Collect APK
+        if: always()
+        run: |
+          mkdir -p out
+          find src/ics-openvpn/main/build/outputs/apk -name "*.apk" -exec cp -v {} out/ \; 2>/dev/null || true
+          ls -la out || true
 
       - name: Upload build log
         if: always()
@@ -76,7 +106,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: openvpn-debug-apk
-          path: src/ics-openvpn/main/build/outputs/apk/ui/ovpn23/debug/*.apk
+          path: out/*.apk
           retention-days: 30
           if-no-files-found: error
 
@@ -86,7 +116,7 @@ jobs:
         run: |
           LOG=/home/runner/build.log
           if [ ! -f "$LOG" ]; then echo "::error::no build log produced"; exit 0; fi
-          grep -E "FAILURE:|What went wrong|Execution failed|error:|AAPT|Caused by|> Task .* FAILED|Could not (resolve|find|download)|Unsupported|incompatible|requires" \
+          grep -E "FAILURE:|What went wrong|Execution failed|error:|AAPT|Caused by|> Task .* FAILED|Could not (resolve|find|download)|Unsupported|incompatible|requires|NDK|License" \
             "$LOG" | tail -45 > /tmp/err.txt || true
           if [ ! -s /tmp/err.txt ]; then tail -45 "$LOG" > /tmp/err.txt; fi
           tr '\n' ' ' < /tmp/err.txt | fold -w 900 | head -8 | sed 's/^/::error::/' || true

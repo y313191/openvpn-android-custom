@@ -294,7 +294,7 @@ class ImportRemoteConfig : DialogFragment() {
                         doAsImport(asUsername.text.toString(), asPassword.text.toString())
                     }
                 } catch (e: IllegalArgumentException) {
-                    Toast.makeText(context, "URL is invalid: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, getString(R.string.url_invalid, e.localizedMessage), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -319,11 +319,11 @@ class ImportRemoteConfig : DialogFragment() {
             withContext(Dispatchers.Main)
             {
                 val ab = AlertDialog.Builder(requireContext())
-                ab.setTitle("Downloading profile")
-                ab.setMessage("Please wait")
+                ab.setTitle(R.string.downloading_profile)
+                ab.setMessage(R.string.please_wait)
                 pleaseWait = ab.show()
 
-                Toast.makeText(context, "Downloading profile", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.downloading_profile, Toast.LENGTH_LONG).show()
             }
 
             val asProfileUri:HttpUrl = getImportUrl()
@@ -334,7 +334,7 @@ class ImportRemoteConfig : DialogFragment() {
                 val response = fetchProfile(requireContext(), asProfileUri, user, password)
 
                 if (response == null) {
-                    throw Exception("No Response from Server")
+                    throw Exception(requireContext().getString(R.string.no_response_from_server))
                 }
 
                 val profile = response.body?.string()
@@ -378,11 +378,11 @@ class ImportRemoteConfig : DialogFragment() {
                                 pleaseWait?.dismiss()
 
                                 AlertDialog.Builder(requireContext())
-                                        .setTitle("Untrusted certificate found")
+                                        .setTitle(R.string.untrusted_cert_found)
                                         .setMessage(firstCert.toString())
-                                        .setPositiveButton("Trust") { _, _ -> addPinnedCert(requireContext(),
+                                        .setPositiveButton(getString(R.string.trust)) { _, _ -> addPinnedCert(requireContext(),
                                             asProfileUri.host, fp) }
-                                        .setNegativeButton("Do not trust", null)
+                                        .setNegativeButton(getString(R.string.do_not_trust), null)
                                         .show()
                             }
                             e = null
@@ -392,10 +392,10 @@ class ImportRemoteConfig : DialogFragment() {
                             pleaseWait?.dismiss()
 
                             AlertDialog.Builder(requireContext())
-                                    .setTitle("Different certificate than trusted certificate from server")
+                                    .setTitle(R.string.different_cert_than_trusted)
                                     .setMessage(ce.message)
                                     .setNegativeButton(android.R.string.ok, null)
-                                    .setPositiveButton("Forget pinned certificate", { _, _ -> removedPinnedCert(requireContext(),
+                                    .setPositiveButton(getString(R.string.forget_pinned_cert), { _, _ -> removedPinnedCert(requireContext(),
                                         asProfileUri.host
                                     ) })
                                     .show();
@@ -411,8 +411,8 @@ class ImportRemoteConfig : DialogFragment() {
                 withContext(Dispatchers.Main) {
                     pleaseWait?.dismiss()
                     AlertDialog.Builder(requireContext())
-                            .setTitle("Import failed")
-                            .setMessage("Error: " + e.localizedMessage)
+                            .setTitle(R.string.import_failed)
+                            .setMessage(getString(R.string.error_prefix) + e.localizedMessage)
                             .setPositiveButton(android.R.string.ok, null)
                             .show()
                 }
@@ -437,8 +437,8 @@ class ImportRemoteConfig : DialogFragment() {
         entry.setInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
 
         AlertDialog.Builder(requireContext())
-                .setTitle("Server request challenge/response authentication")
-                .setMessage("Challenge: " + message)
+                .setTitle(R.string.server_request_cr_auth)
+                .setMessage(getString(R.string.challenge_with_message, message))
                 .setView(entry)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.import_config) { _,_ ->

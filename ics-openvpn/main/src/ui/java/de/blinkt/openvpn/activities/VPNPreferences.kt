@@ -61,7 +61,7 @@ class VPNPreferences : BaseActivity(), VpnStatus.ProfileNotifyListener {
             finish()
         }
         if (mProfile!!.mTemporaryProfile) {
-            Toast.makeText(this, "Temporary profiles cannot be edited", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.temporary_profiles_cannot_be_edited, Toast.LENGTH_LONG).show()
             finish()
         }
     }
@@ -96,7 +96,7 @@ class VPNPreferences : BaseActivity(), VpnStatus.ProfileNotifyListener {
 
         mProfile = ProfileManager.get(this, mProfileUUID)
         if (mProfile == null) {
-            Toast.makeText(this, "Profile to edit cannot be found.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, R.string.profile_to_edit_not_found, Toast.LENGTH_LONG).show()
             finish()
             return
         }
@@ -176,7 +176,7 @@ class VPNPreferences : BaseActivity(), VpnStatus.ProfileNotifyListener {
 
     private fun askProfileRemoval() {
         val dialog = AlertDialog.Builder(this)
-        dialog.setTitle("Confirm deletion")
+        dialog.setTitle(R.string.confirm_deletion)
         dialog.setMessage(getString(R.string.remove_vpn_query, mProfile!!.mName))
 
         dialog.setPositiveButton(

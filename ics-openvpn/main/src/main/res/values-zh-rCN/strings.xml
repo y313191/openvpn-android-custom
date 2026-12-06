@@ -132,7 +132,7 @@
     <string name="inline_file_tab">内联文件</string>
     <string name="error_importing_file">导入文件时出错</string>
     <string name="import_error_message">无法从文件系统导入文件</string>
-    <string name="inline_file_data">[[内联文件数据]]</string>
+    <string name="inline_file_data">内联文件数据</string>
     <string name="opentun_no_ipaddr">拒绝在没有 IP 信息的情况下打开 tun 设备</string>
     <string name="menu_import">从 ovpn 文件导入配置文件</string>
     <string name="menu_import_short">导入</string>
@@ -501,7 +501,6 @@
     <string name="auth_retry_interact_not_supported">配置使用 auth-retry interact 不受支持。</string>
     <!-- 布局文件中的硬编码文本 -->
     <string name="make_new_profile_default">使新配置文件成为用于快速连接和 VPN 配置文件的默认配置文件</string>
-    <string name="inline_file_data">内联文件数据</string>
     <string name="connect_disconnect_default_vpn">连接/断开默认 VPN</string>
     <string name="default_port">1194</string>
     <string name="udp">UDP</string>
@@ -509,4 +508,30 @@
     <string name="http">HTTP</string>
     <string name="socksv5">Socksv5</string>
     <string name="default_http_port">8080</string>
+    <!-- 代码中的硬编码文本 -->
+    <string name="downloading_profile">正在下载配置文件</string>
+    <string name="please_wait">请稍候</string>
+    <string name="untrusted_cert_found">发现不受信任的证书</string>
+    <string name="trust">信任</string>
+    <string name="do_not_trust">不信任</string>
+    <string name="different_cert_than_trusted">证书与服务器上已信任的证书不一致</string>
+    <string name="forget_pinned_cert">忘记已固定的证书</string>
+    <string name="import_failed">导入失败</string>
+    <string name="error_prefix">错误：</string>
+    <string name="server_request_cr_auth">服务器请求质询/响应认证</string>
+    <string name="challenge_with_message">质询：%1$s</string>
+    <string name="challenge_response_auth">质询/响应认证</string>
+    <string name="no_response_from_server">服务器无响应</string>
+    <string name="disconnecting_vpn">正在断开 VPN</string>
+    <string name="temporary_profiles_cannot_be_edited">临时配置文件无法编辑</string>
+    <string name="profile_to_edit_not_found">找不到要编辑的配置文件。</string>
+    <string name="url_invalid">URL 无效：%1$s</string>
+    <string name="generating_config">正在生成配置…</string>
+    <string name="confirm_deletion">确认删除</string>
+    <string name="remote_control_apps_managed">远程控制应用由托管配置管理，无法更改</string>
+    <string name="openvpn2x_only_build">（仅 OpenVPN 2.x 版本，本应用不包含 OpenVPN 3.x 内核）</string>
+    <string name="starting_package">正在启动包：%1$s</string>
+    <string name="openvpn_version_label">OpenVPN 版本：%s</string>
+    <string name="openvpn3_core_version_label">OpenVPN3 内核版本：%s</string>
+    <string name="openssl_version_label">OpenSSL 版本：%s</string>
 </resources>

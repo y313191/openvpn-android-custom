@@ -283,7 +283,7 @@
                         android:layout_width="wrap_content"
                         android:layout_below="@id/httpuser_label"
                         android:inputType="text"
-                        android:hint="username"
+                        android:hint="@string/proxy_auth_username"
                         android:minEms="6"
                         android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium"
                         tools:ignore="HardcodedText"

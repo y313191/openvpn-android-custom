@@ -89,14 +89,14 @@ public class AboutFragment extends Fragment implements View.OnClickListener {
         TextView verO3 = v.findViewById(R.id.version_ovpn3);
         TextView osslVer = v.findViewById(R.id.openssl_version);
 
-        verO2.setText(String.format(Locale.US, "OpenVPN version: %s", NativeUtils.getOpenVPN2GitVersion()));
+        verO2.setText(String.format(Locale.US, getString(R.string.openvpn_version_label), NativeUtils.getOpenVPN2GitVersion()));
         if (BuildConfig.openvpn3)
-            verO3.setText(String.format(Locale.US, "OpenVPN3 core version: %s", NativeUtils.getOpenVPN3GitVersion()));
+            verO3.setText(String.format(Locale.US, getString(R.string.openvpn3_core_version_label), NativeUtils.getOpenVPN3GitVersion()));
         else
-            verO3.setText("(OpenVPN 2.x only build. No OpenVPN 3.x core in this app)");
+            verO3.setText(R.string.openvpn2x_only_build);
 
 
-        osslVer.setText(String.format(Locale.US, "OpenSSL version: %s", NativeUtils.getOpenSSLVersion()));
+        osslVer.setText(String.format(Locale.US, getString(R.string.openssl_version_label), NativeUtils.getOpenSSLVersion()));
 
 
 
